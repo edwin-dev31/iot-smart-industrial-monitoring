@@ -1,0 +1,48 @@
+# Local development infrastructure for the IoT warehouse backend.
+#
+#   docker compose up -d
+#
+# Provides:
+#   - EMQX broker      -> MQTT on port 1883 (plain), dashboard on port 18083 (admin/public)
+#   - InfluxDB 2       -> port 8086, org "iot", bucket "sensors", admin token below
+#
+# For the backend to talk to these services use the LOCAL configuration in .env:
+#   MQTT_HOST=localhost   MQTT_PORT=1883   MQTT_TLS=false
+#   INFLUXDB_URL=http://localhost:8086     INFLUXDB_TOKEN=warehouse-dev-token
+#
+# NOTE: this EMQX instance runs WITHOUT authentication. The real deployment
+# (EMQX Cloud, port 8883, MQTT_TLS=true) enforces TLS + username/password.
+
+services:
+  emqx:
+    image: emqx/emqx:5.8.4
+    container_name: warehouse-emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"    # MQTT
+      - "8083:8083"    # MQTT over WebSocket
+      - "18083:18083"  # Dashboard (admin / public)
+    volumes:
+      - emqx-data:/opt/emqx/data
+      - emqx-log:/opt/emqx/log
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: warehouse-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: admin123
+      DOCKER_INFLUXDB_INIT_ORG: iot
+      DOCKER_INFLUXDB_INIT_BUCKET: sensors
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: warehouse-dev-token
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+
+volumes:
+  emqx-data:
+  emqx-log:
+  influxdb-data:

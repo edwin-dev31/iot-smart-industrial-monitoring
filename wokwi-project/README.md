@@ -64,22 +64,42 @@ for the secrets policy.
 
 **telemetry**
 ```json
-{ "deviceId": "esp32", "temperature": 25.4, "humidity": 60.0, "timestamp": 123456 }
+{
+  "deviceId": "esp32",
+  "temperature": 25.4,
+  "humidity": 60.0,
+  "timestamp": 123456
+}
 ```
 
 **alert**
 ```json
-{ "deviceId": "esp32", "type": "TEMPERATURE", "temperature": 38.5, "humidity": 65.0, "message": "Threshold exceeded", "timestamp": 123456 }
+{
+  "deviceId": "esp32",
+  "type": "TEMPERATURE",
+  "temperature": 38.5,
+  "humidity": 65.0,
+  "message": "Threshold exceeded",
+  "timestamp": 123456
+}
 ```
 
 **status**
 ```json
-{ "deviceId": "esp32", "status": "ONLINE", "alert": false, "timestamp": 123456 }
+{
+  "deviceId": "esp32",
+  "status": "ONLINE",
+  "alert": false,
+  "timestamp": 123456
+}
 ```
 
 **control** (received)
 ```json
-{ "deviceId": "esp32", "command": "OFF" }
+{
+  "deviceId": "esp32",
+  "command": "OFF"
+}
 ```
 
 Complete reference with field tables and the alert state machine:

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Edwin Arias",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb3", "top": 294.6, "left": -102.8, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 259.2, "left": -235.16, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 297.9, "left": -72.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz1",
+      "top": 328.8,
+      "left": 145.8,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledAlert",
+      "top": 313.2,
+      "left": 100.2,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 368.75,
+      "left": 57.6,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "bb3:bp.1", "red", [ "v19.2", "h161.75" ] ],
+    [ "esp:GND.1", "bb3:bn.1", "black", [ "h-9.45", "v76.8", "h171.2" ] ],
+    [ "bb3:bp.2", "bb3:3b.j", "red", [ "v0" ] ],
+    [ "bb3:bn.5", "bb3:6b.j", "black", [ "v0" ] ],
+    [ "esp:13", "bb3:4b.j", "green", [ "h-19.05", "v96", "h211.2" ] ],
+    [ "esp:27", "bb3:15t.e", "green", [ "h-38.25", "v153.6", "h326.4", "v-9.6" ] ],
+    [ "dht1:VCC", "bb3:3b.f", "", [ "$bb" ] ],
+    [ "dht1:SDA", "bb3:4b.f", "", [ "$bb" ] ],
+    [ "dht1:NC", "bb3:5b.f", "", [ "$bb" ] ],
+    [ "dht1:GND", "bb3:6b.f", "", [ "$bb" ] ],
+    [ "r1:1", "bb3:15t.d", "", [ "$bb" ] ],
+    [ "r1:2", "bb3:21t.d", "", [ "$bb" ] ],
+    [ "ledAlert:A", "bb3:21t.b", "", [ "$bb" ] ],
+    [ "ledAlert:C", "bb3:22t.b", "", [ "$bb" ] ],
+    [ "bb3:22t.e", "bb3:bn.18", "black", [ "v0" ] ],
+    [ "buzz1:1", "bb3:27b.f", "", [ "$bb" ] ],
+    [ "buzz1:2", "bb3:28b.f", "", [ "$bb" ] ],
+    [ "bb3:bn.23", "bb3:28b.j", "black", [ "v0" ] ],
+    [ "esp:26", "bb3:27b.j", "green", [ "h-47.85", "v172.8", "h345.6" ] ]
+  ],
+  "dependencies": {}
+}

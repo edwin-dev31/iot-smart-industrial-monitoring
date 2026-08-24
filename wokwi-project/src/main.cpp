@@ -3,11 +3,13 @@
 #include <DHT.h>
 #include <ArduinoJSON.h>
 #include "secrets.h"
+#include <ESP32Servo.h>
 
 const int DHTPIN = 13;
 const int BUZZER_PIN = 26;
 const int LED_PIN = 27;
 const int DHTTYPE = DHT22;
+const int SERVO_PIN = 33;
 
 const char* TELEMETRY_TOPIC = "warehouse/esp32/telemetry";
 const char* ALERT_TOPIC = "warehouse/esp32/alert";
@@ -16,10 +18,13 @@ const char* CONTROL_TOPIC = "warehouse/esp32/control";
 
 const float TEMP_LIMIT = 37.0;
 const float HUM_LIMIT = 70.0;
+const int SERVO_ALERT_ANGLE = 90;
+const int SERVO_NORMAL_ANGLE = 0;
 
 WiFiClientSecure wifiClient;
 PubSubClient mqtt(wifiClient);
 DHT dht(DHTPIN, DHTTYPE);
+Servo servo;
 
 unsigned long lastPublish = 0;
 const unsigned long publishInterval = 5000;
@@ -113,6 +118,7 @@ void publishAlert(float temperature, float humidity) {
   char payload[192];
   serializeJson(doc, payload);
 
+  servo.write(SERVO_ALERT_ANGLE);
   mqtt.publish(ALERT_TOPIC, payload);
 }
 
@@ -121,6 +127,7 @@ void turnOffAlert() {
   digitalWrite(LED_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
 
+  servo.write(SERVO_NORMAL_ANGLE);
   Serial.println("Alert deactivated");
 }
 
@@ -159,8 +166,9 @@ void setup() {
   Serial.begin(115200);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(LED_PIN, OUTPUT);
-  turnOffAlert();
+  servo.attach(SERVO_PIN);
   
+  turnOffAlert();
   dht.begin();
   connectWiFi();
   mqtt.setServer(MQTT_SERVER, MQTT_PORT);

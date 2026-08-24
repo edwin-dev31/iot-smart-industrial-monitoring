@@ -26,7 +26,8 @@
       "top": 368.75,
       "left": 57.6,
       "attrs": { "value": "220" }
-    }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 554.8, "left": 38.4, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -37,19 +38,22 @@
     [ "bb3:bn.5", "bb3:6b.j", "black", [ "v0" ] ],
     [ "esp:13", "bb3:4b.j", "green", [ "h-19.05", "v96", "h211.2" ] ],
     [ "esp:27", "bb3:15t.e", "green", [ "h-38.25", "v153.6", "h326.4", "v-9.6" ] ],
+    [ "bb3:22t.e", "bb3:bn.18", "black", [ "v0" ] ],
+    [ "bb3:bn.23", "bb3:28b.j", "black", [ "v0" ] ],
+    [ "esp:26", "bb3:27b.j", "green", [ "h-47.85", "v172.8", "h345.6" ] ],
     [ "dht1:VCC", "bb3:3b.f", "", [ "$bb" ] ],
     [ "dht1:SDA", "bb3:4b.f", "", [ "$bb" ] ],
     [ "dht1:NC", "bb3:5b.f", "", [ "$bb" ] ],
     [ "dht1:GND", "bb3:6b.f", "", [ "$bb" ] ],
-    [ "r1:1", "bb3:15t.d", "", [ "$bb" ] ],
-    [ "r1:2", "bb3:21t.d", "", [ "$bb" ] ],
-    [ "ledAlert:A", "bb3:21t.b", "", [ "$bb" ] ],
-    [ "ledAlert:C", "bb3:22t.b", "", [ "$bb" ] ],
-    [ "bb3:22t.e", "bb3:bn.18", "black", [ "v0" ] ],
     [ "buzz1:1", "bb3:27b.f", "", [ "$bb" ] ],
     [ "buzz1:2", "bb3:28b.f", "", [ "$bb" ] ],
-    [ "bb3:bn.23", "bb3:28b.j", "black", [ "v0" ] ],
-    [ "esp:26", "bb3:27b.j", "green", [ "h-47.85", "v172.8", "h345.6" ] ]
+    [ "ledAlert:A", "bb3:21t.b", "", [ "$bb" ] ],
+    [ "ledAlert:C", "bb3:22t.b", "", [ "$bb" ] ],
+    [ "r1:1", "bb3:15t.d", "", [ "$bb" ] ],
+    [ "r1:2", "bb3:21t.d", "", [ "$bb" ] ],
+    [ "servo1:GND", "bb3:bn.9", "black", [ "h0" ] ],
+    [ "servo1:V+", "bb3:bp.8", "red", [ "h0" ] ],
+    [ "esp:33", "servo1:PWM", "green", [ "h-57.45", "v259" ] ]
   ],
   "dependencies": {}
 }

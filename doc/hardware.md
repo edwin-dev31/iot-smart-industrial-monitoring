@@ -13,6 +13,7 @@ but every part maps to a physical component.
 | Passive buzzer | `wokwi-buzzer` | Local alert sound (volume 0.5) |
 | Red LED | `wokwi-led` | Local visual alert |
 | 220 Ω resistor | `wokwi-resistor` (value 220) | LED current limiting |
+| Servo motor | `wokwi-servo` | Actuador para control de ventilación/puerta |
 | Serial monitor | `$serialMonitor` | ESP32 TX/RX debug output |
 
 > The DHT22 pins are labeled `VCC`, `SDA` (data), `NC`, `GND` in the Wokwi
@@ -27,6 +28,7 @@ but every part maps to a physical component.
 | GPIO 13   | DHT22 `SDA` (data)     | One-wire data line |
 | GPIO 26   | Buzzer `+`             | Alert sound control |
 | GPIO 27   | LED anode (via 220 Ω)  | Visual alert control |
+| GPIO 33   | Servo `PWM`            | Control de posición del servo |
 | `TX` / `RX` | Serial monitor     | Debug output at 115200 baud |
 | `3.3V` / `5V` | DHT22 `VCC`      | Powered from the 5 V rail |
 
@@ -55,6 +57,11 @@ GPIO 27 ─── 220 Ω ─── LED(+) ─── LED(−) ─── GND
 **Buzzer (GPIO 26)**
 - GPIO 26 (`esp:26`) → row `27b` → buzzer `+`.
 - Buzzer `−` (row `28b`) → ground rail.
+
+**Servo motor (GPIO 33)**
+- GPIO 33 (`esp:33`) → servo `PWM` (señal de control).
+- Servo `V+` → power rail (5 V via `bb3:bp.8`).
+- Servo `GND` → ground rail (`bb3:bn.9`).
 
 ## Notes
 
